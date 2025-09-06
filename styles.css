@@ -1,0 +1,123 @@
+/* Global variables */
+:root {
+  --brand-blue: #2f6df6;
+  --brand-white: #ffffff;
+  --bg: #0b0f1a;
+  --text: #e8eefc;
+  --preloader-duration: 1100ms;
+}
+
+/* Base reset */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Preloader overlay */
+#preloader {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(1200px 600px at 50% -20%, #122042 0%, var(--bg) 45%);
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 360ms ease, visibility 0s linear 360ms;
+  visibility: visible;
+}
+
+#preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+}
+
+/* Character placeholder (replace with your own animation) */
+.character {
+  width: clamp(72px, 12vw, 112px);
+  height: clamp(72px, 12vw, 112px);
+  border-radius: 16px;
+  background: conic-gradient(from 180deg at 50% 50%, #1a2a4a, #163a88, #2f6df6);
+  box-shadow: 0 10px 30px rgba(47, 109, 246, 0.35), inset 0 0 20px rgba(255, 255, 255, 0.06);
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  animation: float 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+/* BRAND FILL: white base text, blue left-to-right fill */
+.brand-fill {
+  position: relative;
+  display: inline-block;
+  font-weight: 900;
+  font-size: clamp(28px, 7vw, 64px);
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.brand-fill__base {
+  color: var(--brand-white);
+  opacity: 0.9;
+}
+
+.brand-fill__mask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: left center;
+  transform: scaleX(var(--fill-progress, 0));
+  will-change: transform;
+  pointer-events: none;
+}
+
+.brand-fill__mask-inner {
+  color: var(--brand-blue);
+}
+
+/* Main app content */
+main#app {
+  display: block;
+  padding: 32px 24px 80px;
+}
+
+.hero {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.hero h2 {
+  font-size: clamp(22px, 4.5vw, 36px);
+  margin: 0 0 8px 0;
+  color: var(--brand-white);
+}
+
+.hero p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+/* Reduced motion: skip animation visually but keep a quick fade */
+@media (prefers-reduced-motion: reduce) {
+  .character { animation: none; }
+  .brand-fill__mask { transform: scaleX(1); }
+  #preloader { transition-duration: 160ms; }
+}
+
