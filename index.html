@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DREAMI WORK – Preloader</title>
+    <link rel="preload" href="styles.css" as="style" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="preloader" role="dialog" aria-label="Loading DREAMI WORK" aria-live="polite" aria-busy="true">
+      <div class="preloader__inner">
+        <div id="character-anim" class="character" aria-hidden="true"></div>
+        <h1 class="brand-fill" aria-label="DREAMI WORK">
+          <span class="brand-fill__base">DREAMI WORK</span>
+          <span class="brand-fill__mask" aria-hidden="true">
+            <span class="brand-fill__mask-inner">DREAMI WORK</span>
+          </span>
+        </h1>
+      </div>
+    </div>
+
+    <main id="app" hidden>
+      <section class="hero">
+        <h2>Welcome</h2>
+        <p>Your site content goes here.</p>
+      </section>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+  </html>
+
